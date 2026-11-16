@@ -1,0 +1,3 @@
+2026-11-16T19:06:29.937Z [INFO] Native runtime logging initialized
+2026-11-16T19:06:32.319Z [WARNING] [rust:standalone_host::standalone] Standalone JSON-RPC one-way host call failed {"error":"Standalone server does not support host call 'lifecycle_server_shutdown_finalize'"}
+2026-11-16T19:06:32.379Z [WARNING] [rust:copilot_runtime::protocol::sdk_server::session_fs_provider] Session filesystem provider disconnected. This runtime instance must not be used after the session filesystem provider has disconnected.
