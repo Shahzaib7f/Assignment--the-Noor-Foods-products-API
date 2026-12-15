@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e3c">
+  <title>Orders | Noor Food FullStack Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/frontend/styles.css?v=7">
+  <script type="module" src="/frontend/orders.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner mx-auto flex items-center justify-between gap-5">
+      <a class="brand link link-hover" href="/" aria-label="Noor Food FullStack Application home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Noor Food FullStack Application<small>Everyday goodness</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/frontend/categories.html">Categories</a>
+        <a href="/frontend/products.html">Products</a>
+        <a href="/frontend/orders.html" aria-current="page">Orders</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container mx-auto pb-10">
+    <section class="page-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">Order management</p>
+      <h1 id="page-heading">Orders</h1>
+      <p>Review orders, check status, and view the details.</p>
+    </section>
+    <section id="orders-dashboard" aria-labelledby="orders-list-heading">
+      <div class="orders-toolbar">
+        <label for="order-status">Filter by status</label>
+        <select id="order-status" class="select select-bordered">
+          <option value="">All orders</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="out_for_delivery">Out for delivery</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <p id="orders-error" class="message error" role="alert" hidden></p>
+      <h2 id="orders-list-heading">Recent orders</h2>
+      <p id="orders-count" aria-live="polite"></p>
+      <div class="orders-table-wrap">
+        <table class="orders-table table">
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Date</th>
+              <th scope="col">Customer ID</th>
+              <th scope="col">Status</th>
+              <th scope="col">Items</th>
+              <th scope="col">Total</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody id="orders-list">
+            <tr>
+              <td colspan="7">
+                <div class="loading-status" role="status">
+                  <span class="loading-spinner" aria-hidden="true"></span>
+                  <span>Loading orders...</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="orders-pagination">
+        <button id="previous-page" class="button button-secondary btn btn-outline" type="button" disabled>Previous</button>
+        <button id="next-page" class="button button-secondary btn btn-outline" type="button" disabled>Next</button>
+      </div>
+      <section id="order-details" class="order-details" aria-live="polite" hidden></section>
+    </section>
+  </main>
+  <footer><div class="container mx-auto">Noor Food FullStack Application</div></footer>
+</body>
+</html>

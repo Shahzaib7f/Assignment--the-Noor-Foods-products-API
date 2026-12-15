@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e3c">
+  <title>Products | Noor Food FullStack Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/frontend/styles.css?v=10">
+  <script type="module" src="/frontend/products.js?v=8"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner mx-auto flex items-center justify-between gap-5">
+      <a class="brand link link-hover" href="/" aria-label="Noor Food FullStack Application home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Noor Food FullStack Application<small>Everyday goodness</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/frontend/categories.html">Categories</a>
+        <a href="/frontend/products.html" aria-current="page">Products</a>
+        <a href="/frontend/orders.html">Orders</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container mx-auto pb-10">
+    <section class="page-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">Good things for your table</p>
+      <h1 id="page-heading">Our products</h1>
+      <p>Explore pantry staples and everyday favourites, all in one place.</p>
+    </section>
+    <section aria-labelledby="products-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="products-heading">The collection</h2>
+          <p class="section-description">Find something good for today.</p>
+        </div>
+        <div class="catalog-actions">
+          <span id="result-count" aria-live="polite"></span>
+          <button id="cart-toggle-button" class="button button-secondary cart-toggle-button" type="button" aria-controls="shopping-cart" aria-expanded="false">
+            Cart <span id="cart-item-count" class="cart-count" aria-live="polite">0</span>
+          </button>
+          <button id="add-product-button" class="button btn btn-primary" type="button">Add product</button>
+        </div>
+      </div>
+      <section id="product-editor" class="product-editor card bg-white" hidden aria-labelledby="product-form-title">
+        <form id="product-form">
+          <h2 id="product-form-title">Add product</h2>
+          <p id="product-form-description">Fields marked required must be provided.</p>
+          <p id="product-form-error" class="form-error" role="alert" hidden></p>
+          <div class="product-form-grid">
+            <label>
+              SKU
+              <input id="product-sku" class="input input-bordered" name="sku" type="text" minlength="3" required>
+            </label>
+            <label>
+              Product name
+              <input id="product-name" class="input input-bordered" name="name" type="text" minlength="2" required>
+            </label>
+            <label>
+              Category
+              <select id="product-category" class="select select-bordered" name="category_id" required>
+                <option value="">Choose a category</option>
+              </select>
+            </label>
+            <label>
+              Supplier ID
+              <input id="product-supplier" class="input input-bordered" name="supplier_id" type="number" min="1" step="1" required>
+              <small>Enter the ID of an existing supplier.</small>
+            </label>
+            <label>
+              Unit price (Rs)
+              <input id="product-price" class="input input-bordered" name="unit_price" type="number" min="0.01" step="0.01" required>
+            </label>
+            <label>
+              Stock quantity
+              <input id="product-stock" class="input input-bordered" name="stock_quantity" type="number" min="0" step="1" value="0" required>
+            </label>
+            <label class="checkbox-label">
+              <input id="product-discontinued" name="is_discontinued" type="checkbox">
+              Discontinued
+            </label>
+          </div>
+          <div class="product-form-actions">
+            <button id="save-product-button" class="button btn btn-primary" type="submit">Create product</button>
+            <button id="cancel-product-button" class="button button-secondary btn btn-outline" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+      <section id="shopping-cart" class="shopping-cart" hidden aria-labelledby="cart-heading">
+        <div class="cart-heading">
+          <div>
+            <p class="eyebrow">Your selection</p>
+            <h2 id="cart-heading">Shopping cart</h2>
+          </div>
+          <button id="cart-close-button" class="button button-secondary" type="button">Continue shopping</button>
+        </div>
+        <p id="cart-feedback" class="cart-feedback" role="status" aria-live="polite"></p>
+        <ul id="cart-items" class="cart-items" aria-live="polite">
+          <li class="message">Your cart is empty. Add a product to get started.</li>
+        </ul>
+        <div class="cart-summary">
+          <p>Subtotal <strong id="cart-subtotal">Rs 0.00</strong></p>
+          <p class="cart-delivery-note">Delivery fee is currently Rs 0.00.</p>
+        </div>
+        <form id="checkout-form" class="checkout-form">
+          <h3>Delivery details</h3>
+          <div class="checkout-form-grid">
+            <label>
+              Full name
+              <input id="checkout-name" name="full_name" class="input input-bordered" type="text" minlength="2" maxlength="200" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input id="checkout-email" name="email" class="input input-bordered" type="email" maxlength="254" autocomplete="email" required>
+            </label>
+            <label>
+              Phone <span class="optional-label">Optional</span>
+              <input id="checkout-phone" name="phone" class="input input-bordered" type="tel" maxlength="32" autocomplete="tel">
+            </label>
+            <label>
+              Delivery city
+              <select id="checkout-city" name="city_id" class="select select-bordered" required>
+                <option value="">Loading cities...</option>
+              </select>
+            </label>
+          </div>
+          <p id="checkout-message" class="checkout-message" role="alert" hidden></p>
+          <button id="place-order-button" class="button place-order-button" type="submit" disabled>Place order</button>
+        </form>
+      </section>
+      <div class="filters">
+        <input id="search" class="input input-bordered" type="search" placeholder="Search products..." aria-label="Search products">
+        <select id="category-filter" class="select select-bordered" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <ul id="product-list" class="product-grid" aria-live="polite">
+        <li class="message">Loading products...</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="container mx-auto">Noor Food FullStack Application</div></footer>
+</body>
+</html>

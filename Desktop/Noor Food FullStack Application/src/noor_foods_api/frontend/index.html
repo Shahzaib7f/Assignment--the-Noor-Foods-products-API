@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e3c">
+  <meta name="description" content="Discover quality pantry essentials and everyday favourites at Noor Food FullStack Application.">
+  <title>Noor Food FullStack Application | Thoughtfully stocked</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/frontend/styles.css?v=11">
+  <script type="module" src="/frontend/home.js?v=2"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner mx-auto flex items-center justify-between gap-5">
+      <div class="brand-stack">
+        <a class="brand link link-hover" href="/" aria-label="Noor Food FullStack Application home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">Noor Food FullStack Application<small>Everyday goodness</small></span>
+        </a>
+        <a id="home-cart-link" class="main-cart-link" href="/frontend/products.html?cart=open" aria-label="Open cart with 0 items">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h3l3.2 14.2a2 2 0 0 0 2 1.6h11.3a2 2 0 0 0 2-1.6L28 11H9"></path>
+            <circle cx="13" cy="27" r="1.6"></circle>
+            <circle cx="23" cy="27" r="1.6"></circle>
+          </svg>
+          <span>Cart</span>
+          <span id="home-cart-count" class="cart-count" aria-live="polite">0</span>
+        </a>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="/frontend/categories.html">Categories</a>
+        <a href="/frontend/products.html">Products</a>
+        <a href="/frontend/orders.html">Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto pb-10">
+    <section class="welcome-banner" aria-labelledby="welcome-heading">
+      <div class="welcome-copy">
+        <p class="eyebrow">A better kind of grocery</p>
+        <h1 id="welcome-heading">Good food.<br>Thoughtfully stocked.</h1>
+        <p>Discover everyday essentials and pantry favourites, carefully selected for the way you eat and live.</p>
+        <div class="hero-actions">
+          <a class="hero-button" href="/frontend/products.html">Explore products <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="hero-button secondary" href="/frontend/categories.html">Browse categories</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="/frontend/images/rice1.jpg" alt="Quality pantry staples from Noor Food FullStack Application">
+        <span class="hero-visual-label">Everyday essentials, made easy</span>
+      </div>
+    </section>
+    <section class="home-cart-section" aria-label="Shopping cart">
+      <button id="home-cart-toggle" class="home-add-to-cart-button" type="button" aria-controls="home-cart-panel" aria-expanded="false">
+        <span class="home-cart-button-main">
+          <span class="home-cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h3l3.2 14.2a2 2 0 0 0 2 1.6h11.3a2 2 0 0 0 2-1.6L28 11H9"></path>
+              <circle cx="13" cy="27" r="1.6"></circle>
+              <circle cx="23" cy="27" r="1.6"></circle>
+            </svg>
+          </span>
+          <span class="home-cart-button-label">Add to cart</span>
+        </span>
+        <span id="home-cart-button-count" class="home-cart-button-count">0 items</span>
+      </button>
+      <div id="home-cart-panel" class="home-cart-panel" hidden>
+        <div class="home-cart-panel-heading">
+          <div>
+            <p class="eyebrow">Your selection</p>
+            <h2>Your cart</h2>
+          </div>
+          <a class="button" href="/frontend/products.html?cart=open">Review cart &amp; checkout</a>
+        </div>
+        <ul id="home-cart-items" class="home-cart-preview" aria-live="polite">
+          <li class="message">Your cart is empty. Browse products to add items.</li>
+        </ul>
+        <p class="home-cart-summary">Subtotal <strong id="home-cart-subtotal">Rs 0.00</strong></p>
+        <p id="home-cart-message" class="home-cart-message" role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container mx-auto">Noor Food FullStack Application</div>
+  </footer>
+</body>
+</html>

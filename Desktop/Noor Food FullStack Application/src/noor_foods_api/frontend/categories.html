@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e3c">
+  <title>Categories | Noor Food FullStack Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/frontend/styles.css?v=7">
+  <script type="module" src="/frontend/categories.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner mx-auto flex items-center justify-between gap-5">
+      <a class="brand link link-hover" href="/" aria-label="Noor Food FullStack Application home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Noor Food FullStack Application<small>Everyday goodness</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/frontend/categories.html" aria-current="page">Categories</a>
+        <a href="/frontend/products.html">Products</a>
+        <a href="/frontend/orders.html">Orders</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container mx-auto pb-10">
+    <section class="page-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">Explore the collection</p>
+      <h1 id="page-heading">Shop by category</h1>
+      <p>Find the ingredients and everyday essentials you love.</p>
+    </section>
+    <section aria-labelledby="categories-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="categories-heading">Our categories</h2>
+          <p class="section-description">A thoughtful selection for your kitchen and home.</p>
+        </div>
+      </div>
+      <ul id="category-list" class="category-grid" aria-live="polite">
+        <li class="message">Loading categories...</li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="container mx-auto">Noor Food FullStack Application</div></footer>
+</body>
+</html>
